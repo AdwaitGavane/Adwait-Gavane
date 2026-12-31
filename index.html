@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Adwait Gavane — Cybersecurity and IT professional." />
+  <title>Adwait Gavane | Cybersecurity Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b1526;
+      --ink-2: #111e31;
+      --paper: #f3f1eb;
+      --white: #ffffff;
+      --orange: #ff6b35;
+      --yellow: #ffc857;
+      --mint: #73dbc1;
+      --muted: #687386;
+      --line: rgba(11, 21, 38, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Manrope", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+
+    .noise {
+      position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: .035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    .nav-wrap {
+      position: fixed; top: 18px; left: 0; right: 0; z-index: 10;
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    nav {
+      width: min(1120px, calc(100% - 36px)); height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 8px 7px 20px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px; background: rgba(11,21,38,.94); color: white;
+      box-shadow: 0 14px 40px rgba(11,21,38,.16); backdrop-filter: blur(14px);
+      pointer-events: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; background: var(--orange); }
+    .brand-mark svg { width: 18px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: #bdc5d2; font-size: 13px; font-weight: 700; transition: .2s; }
+    .nav-links a:hover { color: white; }
+    .nav-cta { padding: 12px 16px; border-radius: 10px; background: white; color: var(--ink) !important; }
+
+    .hero {
+      min-height: 760px; padding: 145px 24px 70px;
+      background: var(--ink); color: white; overflow: hidden; position: relative;
+    }
+    .hero-grid {
+      width: min(1120px, 100%); margin: 0 auto; display: grid;
+      grid-template-columns: 1.12fr .88fr; align-items: center; gap: 60px;
+    }
+    .hero::before {
+      content: ""; position: absolute; width: 520px; height: 520px; right: -180px; top: -220px;
+      border: 1px solid rgba(255,255,255,.08); border-radius: 50%; box-shadow: 0 0 0 70px rgba(255,255,255,.018), 0 0 0 140px rgba(255,255,255,.012);
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--mint); font: 500 12px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .12em; }
+    .eyebrow::before { content:""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 16px var(--mint); }
+    h1 { margin: 22px 0 22px; max-width: 720px; font-size: clamp(54px, 7vw, 92px); line-height: .93; letter-spacing: -.065em; }
+    h1 span { color: var(--orange); }
+    .hero-copy { max-width: 610px; color: #bac3d2; font-size: 18px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; gap: 14px; margin-top: 34px; }
+    .btn { height: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 0; border-radius: 11px; font-weight: 800; font-size: 14px; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--orange); color: white; box-shadow: 0 12px 30px rgba(255,107,53,.22); }
+    .btn-ghost { border: 1px solid rgba(255,255,255,.16); color: white; }
+
+    .portrait-wrap { position: relative; min-height: 500px; display: grid; place-items: center; }
+    .portrait-card { width: 390px; height: 460px; position: relative; border-radius: 190px 190px 24px 24px; background: linear-gradient(145deg, #17283f, #0e1a2b); border: 1px solid rgba(255,255,255,.1); overflow: hidden; }
+    .portrait-card::after { content:""; position:absolute; width: 220px; height:220px; border-radius:50%; background: var(--orange); right:-80px; bottom:-80px; opacity:.9; }
+    .code-window { position:absolute; z-index:2; inset: 55px 36px 44px; border:1px solid rgba(255,255,255,.1); border-radius:16px; background:rgba(7,14,25,.72); padding:22px; box-shadow:0 30px 60px rgba(0,0,0,.22); }
+    .window-dots { display:flex; gap:7px; margin-bottom:22px; }
+    .window-dots i { width:7px;height:7px;border-radius:50%;background:#4d5d70; }
+    .window-dots i:first-child { background:var(--orange); }
+    .code-line { height:8px; border-radius:8px; background:#27384c; margin:12px 0; }
+    .code-line.short { width:48%; } .code-line.mid { width:72%; } .code-line.green { width:61%; background:rgba(115,219,193,.55); }
+    .shield { position:absolute; z-index:3; width:128px; height:128px; right:-24px; bottom:10px; display:grid; place-items:center; border-radius:28px; background:var(--yellow); color:var(--ink); transform:rotate(7deg); box-shadow:0 18px 40px rgba(0,0,0,.22); }
+    .shield svg { width:70px; transform:rotate(-7deg); }
+
+    .ticker { background: var(--orange); color: var(--ink); height: 58px; display:flex; align-items:center; overflow:hidden; }
+    .ticker-track { display:flex; align-items:center; gap:38px; white-space:nowrap; animation:scroll 22s linear infinite; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .ticker-track span { display:flex; align-items:center; gap:38px; }
+    .ticker-track span::after { content:"✦"; }
+    @keyframes scroll { to { transform:translateX(-50%); } }
+
+    section { padding: 110px 24px; }
+    .container { width:min(1120px, 100%); margin:0 auto; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:30px; margin-bottom:48px; }
+    .kicker { color:var(--orange); font:500 12px "DM Mono", monospace; text-transform:uppercase; letter-spacing:.12em; }
+    h2 { margin:12px 0 0; font-size:clamp(38px,5vw,62px); line-height:1; letter-spacing:-.055em; }
+
+    .about-grid { display:grid; grid-template-columns: .75fr 1.25fr; gap:70px; }
+    .portrait-mini { aspect-ratio:1/1.12; border-radius:24px; background:var(--ink); padding:18px; display:flex; align-items:end; overflow:hidden; position:relative; }
+    .portrait-mini::before { content:""; position:absolute; width:280px; height:280px; border-radius:50%; background:var(--yellow); top:-90px; right:-100px; }
+    .initials { position:relative; z-index:1; font-size:130px; line-height:.7; letter-spacing:-.12em; color:white; font-weight:800; }
+    .about-copy > p { margin:0 0 24px; color:#536174; font-size:18px; line-height:1.85; }
+    .about-copy strong { color:var(--ink); }
+    .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:36px; }
+    .metric { padding:22px; border:1px solid var(--line); border-radius:15px; background:rgba(255,255,255,.45); }
+    .metric b { display:block; font-size:34px; letter-spacing:-.05em; }
+    .metric span { display:block; margin-top:5px; color:var(--muted); font-size:12px; }
+
+    .experience { background:var(--white); }
+    .timeline { border-top:1px solid var(--line); }
+    .timeline-item { display:grid; grid-template-columns:180px 1fr 34px; gap:30px; padding:32px 0; border-bottom:1px solid var(--line); align-items:start; }
+    .timeline-date { color:var(--muted); font:500 12px "DM Mono", monospace; }
+    .timeline-main h3 { margin:0 0 7px; font-size:21px; }
+    .timeline-main p { margin:0; color:var(--muted); line-height:1.7; }
+    .timeline-icon { width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:white;font-size:14px; }
+
+    .projects { background:var(--ink); color:white; }
+    .projects .kicker { color:var(--mint); }
+    .project-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:20px; }
+    .project { min-height:390px; border-radius:20px; padding:26px; display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden; }
+    .project.featured { grid-column:span 7; background:#e9e4da; color:var(--ink); }
+    .project.small { grid-column:span 5; background:#18283d; }
+    .project.third { grid-column:span 5; background:var(--orange); color:var(--ink); }
+    .project.fourth { grid-column:span 7; background:#d9dfe7; color:var(--ink); }
+    .project-tags { position:absolute; top:24px; left:24px; display:flex; gap:7px; }
+    .project-tags span { padding:7px 9px; border-radius:7px; background:rgba(255,255,255,.72); font:500 10px "DM Mono", monospace; }
+    .project-icon { position:absolute; width:220px;height:220px;border-radius:50%;right:-25px;top:35px;display:grid;place-items:center;background:var(--orange);color:white; }
+    .small .project-icon { background:var(--mint); color:var(--ink); width:180px;height:180px; }
+    .third .project-icon { background:var(--ink); width:190px;height:190px; }
+    .fourth .project-icon { background:var(--yellow); color:var(--ink); }
+    .project-icon svg { width:86px; }
+    .project h3 { margin:0 0 8px; font-size:27px; letter-spacing:-.04em; }
+    .project p { max-width:520px; margin:0; opacity:.72; line-height:1.65; }
+
+    .skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .skill-card { min-height:220px; padding:26px; border:1px solid var(--line); border-radius:18px; background:rgba(255,255,255,.52); }
+    .skill-number { color:var(--orange); font:500 12px "DM Mono", monospace; }
+    .skill-card h3 { margin:34px 0 18px; font-size:21px; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; }
+    .tags span { padding:8px 10px; border-radius:8px; background:white; border:1px solid var(--line); color:#596579; font-size:12px; }
+
+    .contact { padding-bottom:40px; background:var(--yellow); }
+    .contact-grid { display:grid; grid-template-columns:1fr .9fr; gap:70px; align-items:center; }
+    .contact h2 { font-size:clamp(48px,7vw,82px); }
+    .contact-copy { max-width:520px; margin:20px 0 30px; line-height:1.75; color:#4e4a39; }
+    .contact-actions { display:flex; gap:10px; }
+    .contact-card { background:var(--ink); color:white; border-radius:22px; padding:28px; transform:rotate(2deg); }
+    .contact-row { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:18px 0; border-bottom:1px solid rgba(255,255,255,.1); }
+    .contact-row:last-child { border:0; }
+    .contact-row span { color:#9da8ba; font-size:13px; }
+    .contact-row b { font-size:15px; }
+    footer { margin-top:70px; padding-top:24px; border-top:1px solid rgba(11,21,38,.16); display:flex; justify-content:space-between; color:#68644e; font-size:12px; }
+
+    .reveal { opacity:0; transform:translateY(22px); transition:.7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity:1; transform:none; }
+
+    @media (max-width:900px) {
+      .nav-links a:not(.nav-cta) { display:none; }
+      .hero { padding-top:130px; }
+      .hero-grid { grid-template-columns:1fr; }
+      .portrait-wrap { min-height:420px; }
+      .portrait-card { width:min(390px,90%); height:400px; }
+      .about-grid,.contact-grid { grid-template-columns:1fr; }
+      .portrait-mini { max-width:420px; }
+      .project.featured,.project.small,.project.third,.project.fourth { grid-column:span 12; }
+      .skills-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width:600px) {
+      section { padding:80px 18px; }
+      .hero { padding:120px 18px 55px; }
+      h1 { font-size:52px; }
+      .hero-copy { font-size:16px; }
+      .hero-actions { align-items:stretch; flex-direction:column; }
+      .btn { width:100%; }
+      .portrait-wrap { min-height:360px; }
+      .portrait-card { height:340px; }
+      .code-window { inset:38px 24px 32px; }
+      .shield { width:100px;height:100px; }
+      .section-head { align-items:start; flex-direction:column; }
+      .metrics { grid-template-columns:1fr; }
+      .timeline-item { grid-template-columns:1fr 34px; }
+      .timeline-date { grid-column:1 / -1; }
+      .skills-grid { grid-template-columns:1fr; }
+      .project { min-height:360px; }
+      .project-icon { width:170px;height:170px; }
+      .contact-actions { flex-direction:column; }
+      footer { gap:20px; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="nav-wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9.5 12l1.7 1.7 3.5-4"/></svg>
+        </span>
+        <span>AG.</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Work</a>
+        <a class="nav-cta" href="#contact">Let's talk</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Available for opportunities</div>
+          <h1>Adwait<br><span>Gavane.</span></h1>
+          <p class="hero-copy">Cybersecurity &amp; IT professional focused on protecting systems, solving complex problems, and building reliable digital experiences.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View my work <span>↗</span></a>
+            <a class="btn btn-ghost" href="Adwait Gavane Resume.pdf" target="_blank">Download résumé</a>
+          </div>
+        </div>
+        <div class="portrait-wrap" aria-label="Cybersecurity graphic">
+          <div class="portrait-card">
+            <div class="code-window">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div class="code-line short"></div><div class="code-line"></div><div class="code-line mid"></div><div class="code-line green"></div><div class="code-line"></div><div class="code-line short"></div>
+            </div>
+            <div class="shield">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l8 3v6c0 5.5-3.4 9.2-8 11-4.6-1.8-8-5.5-8-11V5l8-3z"/><path d="M8.5 12l2.2 2.2 4.8-5"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker"><div class="ticker-track">
+      <span>Cybersecurity</span><span>IT Support</span><span>Network Security</span><span>Threat Analysis</span><span>System Administration</span><span>Cybersecurity</span><span>IT Support</span><span>Network Security</span><span>Threat Analysis</span><span>System Administration</span>
+    </div></div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">01 / About</div><h2>Driven by curiosity.<br>Built for trust.</h2></div></div>
+        <div class="about-grid reveal">
+          <div class="portrait-mini"><div class="initials">AG</div></div>
+          <div class="about-copy">
+            <p>I’m <strong>Adwait Gavane</strong>, an information technology professional with a strong interest in cybersecurity, digital systems, and practical problem-solving.</p>
+            <p>I enjoy understanding how systems work, identifying risks, and turning complex technical challenges into clear, effective solutions. My approach combines disciplined learning, attention to detail, and a commitment to protecting users and organizations.</p>
+            <div class="metrics">
+              <div class="metric"><b>5+</b><span>Core skill areas</span></div>
+              <div class="metric"><b>100%</b><span>Learning mindset</span></div>
+              <div class="metric"><b>24/7</b><span>Security awareness</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">02 / Journey</div><h2>Experience &amp; education</h2></div></div>
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <div class="timeline-date">Present</div><div class="timeline-main"><h3>IT &amp; Cybersecurity Professional</h3><p>Hands-on experience supporting secure systems, troubleshooting technical issues, and applying security-first practices.</p></div><div class="timeline-icon">↗</div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">Professional</div><div class="timeline-main"><h3>Technical Training &amp; Practice</h3><p>Developing practical expertise across information security fundamentals, operating systems, networking, and IT operations.</p></div><div class="timeline-icon">↗</div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">Academic</div><div class="timeline-main"><h3>Academic Foundation</h3><p>Built a strong foundation in technology, analytical thinking, communication, and structured problem-solving.</p></div><div class="timeline-icon">↗</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">03 / Selected work</div><h2>Projects &amp; focus areas</h2></div></div>
+        <div class="project-grid reveal">
+          <article class="project featured">
+            <div class="project-tags"><span>SECURITY</span><span>ANALYSIS</span></div><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5M8 11h6M11 8v6"/></svg></div>
+            <h3>Security Operations Lab</h3><p>A practical environment for exploring logs, detecting suspicious activity, and improving incident response skills.</p>
+          </article>
+          <article class="project small">
+            <div class="project-tags"><span>NETWORK</span></div><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h10M7 11h6"/></svg></div>
+            <h3>Network Fundamentals</h3><p>Hands-on understanding of modern network architecture and protocols.</p>
+          </article>
+          <article class="project third">
+            <div class="project-tags"><span>LINUX</span></div><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8l3 3-3 3M12 14h5"/></svg></div>
+            <h3>Linux Administration</h3><p>System configuration, command-line workflows, and operational troubleshooting.</p>
+          </article>
+          <article class="project fourth">
+            <div class="project-tags"><span>RISK</span><span>GOVERNANCE</span></div><div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6l8-3z"/><path d="M12 8v5M12 16v.1"/></svg></div>
+            <h3>Risk &amp; Compliance</h3><p>Applying recognized security principles to protect data and improve organizational resilience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal"><div><div class="kicker">04 / Capabilities</div><h2>Skills &amp; tools</h2></div></div>
+        <div class="skills-grid reveal">
+          <article class="skill-card"><span class="skill-number">01</span><h3>Security Operations</h3><div class="tags"><span>Security Basics</span><span>Threats</span><span>Incident Response</span><span>SIEM</span></div></article>
+          <article class="skill-card"><span class="skill-number">02</span><h3>Systems &amp; Networks</h3><div class="tags"><span>Linux</span><span>Windows</span><span>Networking</span><span>TCP/IP</span></div></article>
+          <article class="skill-card"><span class="skill-number">03</span><h3>Professional Toolkit</h3><div class="tags"><span>Documentation</span><span>Troubleshooting</span><span>Communication</span><span>Problem-solving</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-grid reveal">
+          <div><div class="kicker">05 / Contact</div><h2>Let’s build something secure.</h2><p class="contact-copy">Have an opportunity or want to collaborate? I’d be happy to connect and discuss how I can contribute.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:adwaitgavane@example.com">Send an email <span>↗</span></a><a class="btn btn-ghost" href="#top" style="color:var(--ink);border-color:rgba(11,21,38,.22)">Back to top ↑</a></div></div>
+          <div class="contact-card">
+            <div class="contact-row"><span>Location</span><b>India</b></div>
+            <div class="contact-row"><span>Focus</span><b>Cybersecurity &amp; IT</b></div>
+            <div class="contact-row"><span>Availability</span><b>Open to work</b></div>
+          </div>
+        </div>
+        <footer><span>© 2026 Adwait Gavane</span><span>Designed with purpose.</span></footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) { event.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+</html>
